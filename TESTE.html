@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechFlow – Conectando Inovação e Mercado</title>
+    
+    <!-- TailwindCSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Custom Styles and Animations -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #e0f2fe, #ddd6fe);
+        }
+        /* Custom animation for elements fading in and sliding up */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .fade-in-up {
+            animation: fadeInUp 0.6s ease-out forwards;
+        }
+        /* Hide scrollbar for cleaner look */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none; /* IE and Edge */
+            scrollbar-width: none; /* Firefox */
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+    <!-- Container principal -->
+    <div id="app" class="min-h-screen">
+
+        <!-- 1. Tela Inicial (Login) -->
+        <section id="loginScreen" class="flex flex-col items-center justify-center min-h-screen p-4">
+            <div class="text-center w-full max-w-2xl mx-auto">
+                <!-- Logotipo -->
+                <div class="fade-in-up">
+                    <svg class="w-24 h-24 mx-auto text-indigo-600 mb-4" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/>
+                    </svg>
+                    <h1 class="text-4xl md:text-5xl font-bold text-gray-800">TechFlow</h1>
+                    <p class="mt-4 text-lg md:text-xl text-gray-600">Fluxo Contínuo da Tecnologia e da Inovação.</p>
+                </div>
+                
+                <!-- Botões de Ação -->
+                <div class="mt-12 space-y-4 sm:space-y-0 sm:space-x-6 flex flex-col sm:flex-row justify-center">
+                    <button id="showCompanyFormBtn" class="fade-in-up bg-indigo-600 text-white font-semibold py-4 px-8 rounded-lg shadow-lg hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 transition-all duration-300 transform hover:scale-105">
+                        Sou Empresa
+                    </button>
+                    <button id="showResearcherDashboardBtn" class="fade-in-up bg-white text-indigo-600 font-semibold py-4 px-8 rounded-lg shadow-lg hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 transition-all duration-300 transform hover:scale-105">
+                        Sou Pesquisador / AUIN
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. Cadastro da Empresa -->
+        <section id="companyRegistrationScreen" class="hidden min-h-screen flex items-center justify-center p-4">
+            <div class="w-full max-w-lg mx-auto bg-white p-8 rounded-2xl shadow-xl fade-in-up">
+                <h2 class="text-3xl font-bold text-center text-gray-800 mb-2">Acesso Empresarial</h2>
+                <p class="text-center text-gray-500 mb-8">Conte-nos sobre seus desafios para encontrar as tecnologias certas.</p>
+                <form id="companyForm">
+                    <div class="mb-6">
+                        <label for="companyName" class="block text-sm font-medium text-gray-700 mb-1">Nome da empresa</label>
+                        <input type="text" id="companyName" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 transition" placeholder="Ex: Inova Corp" required>
+                    </div>
+                    <div class="mb-6">
+                        <label for="companyChallenges" class="block text-sm font-medium text-gray-700 mb-1">Desafios e interesses de inovação</label>
+                        <textarea id="companyChallenges" rows="5" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 transition" placeholder="Descreva as áreas que busca inovar, problemas que enfrenta ou tecnologias que procura (ex: 'otimização de logística', 'sensores para agronegócio', 'materiais sustentáveis')." required></textarea>
+                    </div>
+                    <button type="submit" class="w-full bg-indigo-600 text-white font-bold py-3 px-6 rounded-lg shadow-md hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 transition-all duration-300">
+                        Entrar e Ver Matches
+                    </button>
+                </form>
+            </div>
+        </section>
+
+        <!-- 3. Painel da Empresa -->
+        <main id="companyDashboard" class="hidden min-h-screen bg-gray-100 fade-in-up">
+            <div class="flex h-screen">
+                <!-- Navbar Lateral -->
+                <nav class="w-64 bg-white shadow-lg p-6 flex flex-col">
+                    <div class="flex items-center mb-10">
+                        <svg class="w-10 h-10 text-indigo-600" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg>
+                        <span class="ml-3 text-2xl font-bold text-gray-800">TechFlow</span>
+                    </div>
+                    <div class="mb-8">
+                        <p class="text-sm text-gray-500">Bem-vinda,</p>
+                        <h3 id="companyNameDisplay" class="text-lg font-semibold text-gray-900"></h3>
+                    </div>
+                    <ul class="space-y-2 company-tabs">
+                        <li><a href="#tecnologias" class="tab-link active flex items-center px-4 py-3 text-gray-700 bg-indigo-100 rounded-lg font-semibold"><svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.636 6.364l-.707-.707M12 21v-1m-6.364-1.636l.707-.707"></path></svg>Tecnologias</a></li>
+                        <li><a href="#meus-desafios" class="tab-link flex items-center px-4 py-3 text-gray-700 hover:bg-gray-100 rounded-lg"><svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"></path></svg>Meus Desafios</a></li>
+                        <li><a href="#mensagens" class="tab-link flex items-center px-4 py-3 text-gray-700 hover:bg-gray-100 rounded-lg"><svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>Mensagens</a></li>
+                        <li><a href="#apoio" class="tab-link flex items-center px-4 py-3 text-gray-700 hover:bg-gray-100 rounded-lg"><svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>Apoio & Recursos</a></li>
+                    </ul>
+                    <button id="logoutBtn" class="mt-auto w-full bg-gray-200 text-gray-700 font-semibold py-2 px-4 rounded-lg hover:bg-gray-300 transition-all duration-300">Sair</button>
+                </nav>
+
+                <!-- Conteúdo Principal -->
+                <div class="flex-1 p-8 overflow-y-auto no-scrollbar">
+                    <div id="tecnologias" class="tab-content">
+                        <h1 class="text-3xl font-bold text-gray-900 mb-6">Tecnologias Compatíveis</h1>
+                        <div id="tech-cards-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                            <!-- Cards de tecnologia serão inseridos aqui -->
+                        </div>
+                    </div>
+                    <div id="meus-desafios" class="tab-content hidden">
+                        <div class="flex justify-between items-center mb-6">
+                            <h1 class="text-3xl font-bold text-gray-900">Meus Desafios de Inovação</h1>
+                            <button id="addChallengeBtn" class="bg-indigo-600 text-white font-semibold py-2 px-5 rounded-lg shadow hover:bg-indigo-700 transition-all duration-300 flex items-center">
+                                <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path></svg>
+                                Propor Desafio
+                            </button>
+                        </div>
+                        <div id="company-challenges-container" class="bg-white p-6 rounded-lg shadow-md">
+                            <!-- Desafios da empresa serão listados aqui -->
+                        </div>
+                    </div>
+                    <div id="mensagens" class="tab-content hidden">
+                        <h1 class="text-3xl font-bold text-gray-900 mb-6">Mensagens</h1>
+                        <div class="bg-white p-8 rounded-lg shadow-md text-center text-gray-500">
+                            <svg class="w-16 h-16 mx-auto mb-4 text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"></path></svg>
+                            <h3 class="text-xl font-semibold">Caixa de entrada vazia.</h3>
+                            <p class="mt-2">Quando um pesquisador responder ao seu interesse, a conversa aparecerá aqui.</p>
+                        </div>
+                    </div>
+                    <div id="apoio" class="tab-content hidden">
+                        <!-- Conteúdo de Apoio & Recursos é comum e gerado dinamicamente -->
+                    </div>
+                </div>
+            </div>
+        </main>
+        
+        <!-- 4. Painel do Pesquisador (AUIN) -->
+        <main id="researcherDashboard" class="hidden min-h-screen bg-gray-100 fade-in-up">
+            <div class="flex h-screen">
+                <!-- Navbar Lateral -->
+                <nav class="w-64 bg-white shadow-lg p-6 flex flex-col">
+                    <div class="flex items-center mb-10">
+                         <svg class="w-10 h-10 text-indigo-600" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg>
+                        <span class="ml-3 text-2xl font-bold text-gray-800">TechFlow</span>
+                    </div>
+                     <div class="mb-8">
+                        <p class="text-sm text-gray-500">Painel do</p>
+                        <h3 class="text-lg font-semibold text-gray-900">Pesquisador / AUIN</h3>
+                    </div>
+                    <ul class="space-y-2 researcher-tabs">
+                        <li><a href="#meu-portfolio" class="tab-link active flex items-center px-4 py-3 text-gray-700 bg-indigo-100 rounded-lg font-semibold"><svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path></svg>Meu Portfólio</a></li>
+                        <li><a href="#desafios-mercado" class="tab-link flex items-center px-4 py-3 text-gray-700 hover:bg-gray-100 rounded-lg"><svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>Desafios do Mercado</a></li>
+                        <li><a href="#apoio" class="tab-link flex items-center px-4 py-3 text-gray-700 hover:bg-gray-100 rounded-lg"><svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>Apoio & Recursos</a></li>
+                    </ul>
+                    <button id="requestPatentBtn" class="mt-auto w-full bg-indigo-600 text-white font-semibold py-2 px-4 rounded-lg shadow hover:bg-indigo-700 transition-all duration-300">
+                        Solicitar Patente
+                    </button>
+                    <button id="logoutBtnResearcher" class="mt-4 w-full bg-gray-200 text-gray-700 font-semibold py-2 px-4 rounded-lg hover:bg-gray-300 transition-all duration-300">Sair</button>
+                </nav>
+
+                <!-- Conteúdo Principal -->
+                <div class="flex-1 p-8 overflow-y-auto no-scrollbar">
+                    <div id="meu-portfolio" class="tab-content">
+                        <h1 class="text-3xl font-bold text-gray-900 mb-6">Meu Portfólio de Tecnologias</h1>
+                        <div id="researcher-portfolio-container" class="space-y-4">
+                            <!-- Portfólio do pesquisador aqui -->
+                        </div>
+                    </div>
+                    <div id="desafios-mercado" class="tab-content hidden">
+                        <h1 class="text-3xl font-bold text-gray-900 mb-6">Desafios do Mercado</h1>
+                         <div id="market-challenges-container" class="space-y-4">
+                            <!-- Desafios do mercado aqui -->
+                        </div>
+                    </div>
+                    <div id="apoio" class="tab-content hidden">
+                         <!-- Conteúdo de Apoio & Recursos é comum e gerado dinamicamente -->
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // --- DOM Elements ---
+            const screens = {
+                login: document.getElementById('loginScreen'),
+                companyRegistration: document.getElementById('companyRegistrationScreen'),
+                companyDashboard: document.getElementById('companyDashboard'),
+                researcherDashboard: document.getElementById('researcherDashboard'),
+            };
+
+            const buttons = {
+                showCompanyForm: document.getElementById('showCompanyFormBtn'),
+                showResearcherDashboard: document.getElementById('showResearcherDashboardBtn'),
+                addChallenge: document.getElementById('addChallengeBtn'),
+                requestPatent: document.getElementById('requestPatentBtn'),
+                logout: document.getElementById('logoutBtn'),
+                logoutResearcher: document.getElementById('logoutBtnResearcher'),
+            };
+
+            const forms = {
+                company: document.getElementById('companyForm'),
+            };
+            
+            const inputs = {
+                companyName: document.getElementById('companyName'),
+                companyChallenges: document.getElementById('companyChallenges'),
+            };
+
+            const displays = {
+                companyName: document.getElementById('companyNameDisplay'),
+            };
+
+            const containers = {
+                techCards: document.getElementById('tech-cards-container'),
+                companyChallenges: document.getElementById('company-challenges-container'),
+                researcherPortfolio: document.getElementById('researcher-portfolio-container'),
+                marketChallenges: document.getElementById('market-challenges-container'),
+            };
+
+            // --- Mock Database ---
+            const DBNAME = 'techFlowDB';
+
+            const getDB = () => JSON.parse(localStorage.getItem(DBNAME));
+            const saveDB = (db) => localStorage.setItem(DBNAME, JSON.stringify(db));
+
+            function initializeDB() {
+                if (!getDB()) {
+                    const mockDB = {
+                        technologies: [
+                            { id: 1, name: 'Polímeros para Módulos Fotovoltaícos', problem: 'Aumenta a vida útil e eficiência dos módulos.', trl: 6, applications: ['Energia', 'Geração de Energia Elétrica', 'Meio Ambiente'], patent: 'PI0123456-7', interestedCompanyIds: [3] },
+                            { id: 2, name: 'Sensor Químico de Baixo Custo', problem: 'Detecta concentração de carbono e outros poluentes e possúi baixo custo.', trl: 8, applications: ['Indústria', 'Energia', 'Sensores'], patent: 'BR102023000111-2', interestedCompanyIds: [] },
+                            { id: 3, name: 'Algoritmo de Otimização de Linhas de Transmissão', problem: 'Reduz em até 20% as perdas usando IA .', trl: 7, applications: ['Linhas de Transmissão', 'Energia', 'Perdas'], patent: 'BR102022000222-1', interestedCompanyIds: [] },
+                            { id: 4, name: 'Bateria Dessalinizadora', problem: 'Dessalinizar água do mar e fornecer energia de maneira limpa e eficiente.', trl: 7, applications: ['Energia', 'Sustentabilidade'], patent: 'PI1122334-5', interestedCompanyIds: [2] },
+                        ],
+                        challenges: [
+                            { id: 1, companyName: 'AgroForte', description: 'Buscamos soluções para monitoramento de pragas em tempo real em grandes lavouras e detecção de agrotóxicos.' },
+                            { id: 2, companyName: 'LogiMax', description: 'Necessitamos de uma forma de otimizar a última milha de entrega em centros urbanos usando IA.' },
+                            { id: 3, companyName: 'SustentaPack', description: 'Procuramos novos materiais para embalagens que sejam 100% biodegradáveis e seguros para alimentos.' },
+                            { id: 4, companyName: 'Auren Energia', description: 'Procuramos novos materiais para pás eólicas, que sejam 100% biodegradáveis e resistentes.' },
+                        ],
+                        companies: [
+                            { id: 1, name: 'AgroForte', interests: 'monitoramento de pragas, agrotóxicos, biotecnologia' },
+                            { id: 2, name: 'LogiMax', interests: 'logística, IA, otimização de rotas' },
+                            { id: 3, name: 'SustentaPack', interests: 'materiais sustentáveis, embalagens, biodegradável' },
+                            { id: 4, name: 'Auren Energia', interests: 'materiais sustentáveis, geração de energia, sustentabilidade' },           
+                        ],
+                    };
+                    saveDB(mockDB);
+                }
+            }
+            
+            // --- State Management ---
+            let currentCompany = null;
+
+            function checkSession() {
+                const sessionCompany = JSON.parse(sessionStorage.getItem('currentCompany'));
+                if(sessionCompany) {
+                    currentCompany = sessionCompany;
+                    showView('companyDashboard');
+                    renderCompanyDashboard(currentCompany);
+                } else {
+                    showView('login');
+                }
+            }
+
+            // --- View Switching ---
+            function showView(viewName) {
+                Object.values(screens).forEach(screen => screen.classList.add('hidden'));
+                if(screens[viewName]) {
+                    screens[viewName].classList.remove('hidden');
+                }
+            }
+
+            // --- Rendering Functions ---
+            const renderApoioContent = () => {
+                return `
+                    <h1 class="text-3xl font-bold text-gray-900 mb-6">Apoio & Recursos</h1>
+                    <div class="space-y-6">
+                        <div class="bg-white p-6 rounded-lg shadow-md flex items-start space-x-6">
+                            <img src="https://logodownload.org/download/inpi-logo-svg-2021-vector/" alt="Logo INPI" class="h-16 w-auto object-contain">
+                            <div>
+                                <h3 class="text-xl font-bold text-gray-800">INPI - Instituto Nacional da Propriedade Industrial</h3>
+                                <p class="mt-2 text-gray-600">O INPI é responsável pelo aperfeiçoamento, disseminação e gestão do sistema brasileiro de concessão e garantia de direitos de propriedade intelectual para a indústria. Consulte para informações sobre patentes, marcas e outros.</p>
+                                <a href="https://www.gov.br/inpi/pt-br" target="_blank" class="inline-block mt-4 text-indigo-600 font-semibold hover:underline">Visitar Site &rarr;</a>
+                            </div>
+                        </div>
+                        <div class="bg-white p-6 rounded-lg shadow-md flex items-start space-x-6">
+                            <img src="https://logodownload.org/wp-content/uploads/2019/07/sebrae-logo-1.png" alt="Logo SEBRAE" class="h-16 w-auto object-contain">
+                            <div>
+                                <h3 class="text-xl font-bold text-gray-800">SEBRAE - Serviço Brasileiro de Apoio às Micro e Pequenas Empresas</h3>
+                                <p class="mt-2 text-gray-600">O Sebrae oferece soluções para o desenvolvimento e o fortalecimento dos pequenos negócios. Encontre cursos, consultorias e apoio para transformar sua inovação em um produto de mercado.</p>
+                                <a href="https://www.sebrae.com.br" target="_blank" class="inline-block mt-4 text-indigo-600 font-semibold hover:underline">Visitar Site &rarr;</a>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            };
+            
+            function renderCompanyDashboard(company) {
+                displays.companyName.textContent = company.name;
+                document.querySelectorAll('#companyDashboard #apoio').forEach(el => el.innerHTML = renderApoioContent());
+                renderTechnologyCards(company);
+                renderCompanyChallenges(company);
+            }
+
+            function renderResearcherDashboard() {
+                document.querySelectorAll('#researcherDashboard #apoio').forEach(el => el.innerHTML = renderApoioContent());
+                renderResearcherPortfolio();
+                renderMarketChallenges();
+            }
+
+            function renderTechnologyCards(company) {
+                const db = getDB();
+                containers.techCards.innerHTML = ''; // Clear previous cards
+                const companyKeywords = company.interests.toLowerCase().split(/[\s,]+/);
+
+                const matchedTechs = db.technologies.filter(tech => {
+                    const techText = `${tech.name} ${tech.problem} ${tech.applications.join(' ')}`.toLowerCase();
+                    return companyKeywords.some(keyword => techText.includes(keyword));
+                });
+
+                if (matchedTechs.length === 0) {
+                    containers.techCards.innerHTML = `<div class="col-span-full bg-white p-8 rounded-lg shadow-md text-center text-gray-500">
+                        <h3 class="text-xl font-semibold">Nenhuma tecnologia compatível encontrada.</h3>
+                        <p class="mt-2">Tente refinar seus desafios e interesses para obter melhores resultados.</p>
+                    </div>`;
+                    return;
+                }
+
+                matchedTechs.forEach(tech => {
+                    const isInterested = tech.interestedCompanyIds.includes(company.id);
+                    const cardHTML = `
+                        <div class="bg-white rounded-xl shadow-lg overflow-hidden transition-transform transform hover:-translate-y-1">
+                            <div class="p-6">
+                                <div class="flex justify-between items-start">
+                                    <h3 class="text-xl font-bold text-gray-900 mb-2">${tech.name}</h3>
+                                    <span class="bg-indigo-100 text-indigo-800 text-xs font-semibold px-2.5 py-0.5 rounded-full">TRL ${tech.trl}</span>
+                                </div>
+                                <p class="text-gray-600 text-sm mb-4">${tech.problem}</p>
+                                <div class="mb-4">
+                                    <h4 class="font-semibold text-sm text-gray-800 mb-2">Aplicações:</h4>
+                                    <div class="flex flex-wrap gap-2">
+                                        ${tech.applications.map(app => `<span class="bg-gray-100 text-gray-700 text-xs font-medium px-2 py-1 rounded-md">${app}</span>`).join('')}
+                                    </div>
+                                </div>
+                                <div class="border-t border-gray-200 pt-4 flex justify-between items-center">
+                                    <p class="text-xs text-gray-500 font-medium">Patente: ${tech.patent}</p>
+                                    <button data-tech-id="${tech.id}" class="interest-btn text-sm font-semibold py-2 px-4 rounded-lg transition-colors duration-300 ${isInterested ? 'bg-green-500 text-white cursor-not-allowed' : 'bg-indigo-500 text-white hover:bg-indigo-600'}" ${isInterested ? 'disabled' : ''}>
+                                        ${isInterested ? 'Interesse Enviado!' : 'Tenho Interesse'}
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                    containers.techCards.innerHTML += cardHTML;
+                });
+            }
+            
+            function renderCompanyChallenges(company) {
+                const db = getDB();
+                const myChallenges = db.challenges.filter(c => c.companyName === company.name);
+                containers.companyChallenges.innerHTML = '';
+                if(myChallenges.length > 0) {
+                     containers.companyChallenges.innerHTML = `
+                        <ul class="divide-y divide-gray-200">
+                            ${myChallenges.map(c => `
+                                <li class="py-4">
+                                    <p class="text-gray-700">${c.description}</p>
+                                </li>
+                            `).join('')}
+                        </ul>
+                    `;
+                } else {
+                     containers.companyChallenges.innerHTML = `<p class="text-gray-500">Nenhum desafio proposto ainda.</p>`;
+                }
+            }
+            
+             function renderResearcherPortfolio() {
+                const db = getDB();
+                containers.researcherPortfolio.innerHTML = '';
+                db.technologies.forEach(tech => {
+                    const interestCount = tech.interestedCompanyIds.length;
+                    const cardHTML = `
+                        <div class="bg-white p-5 rounded-lg shadow-md flex justify-between items-center">
+                            <div>
+                                <h3 class="text-lg font-bold text-gray-800">${tech.name}</h3>
+                                <p class="text-sm text-gray-500">Patente: ${tech.patent} | TRL: ${tech.trl}</p>
+                            </div>
+                            <div class="text-center">
+                                <span class="text-2xl font-bold text-indigo-600">${interestCount}</span>
+                                <p class="text-xs text-gray-500">Empresas<br>Interessadas</p>
+                            </div>
+                        </div>
+                    `;
+                     containers.researcherPortfolio.innerHTML += cardHTML;
+                });
+            }
+
+            function renderMarketChallenges() {
+                const db = getDB();
+                containers.marketChallenges.innerHTML = '';
+                db.challenges.forEach(challenge => {
+                    const cardHTML = `
+                        <div class="bg-white p-5 rounded-lg shadow-md">
+                            <p class="text-sm text-indigo-600 font-semibold">${challenge.companyName}</p>
+                            <p class="mt-2 text-gray-700">${challenge.description}</p>
+                        </div>
+                    `;
+                     containers.marketChallenges.innerHTML += cardHTML;
+                });
+            }
+
+
+            // --- Event Listeners ---
+            buttons.showCompanyForm.addEventListener('click', () => showView('companyRegistration'));
+            
+            buttons.showResearcherDashboard.addEventListener('click', () => {
+                showView('researcherDashboard');
+                renderResearcherDashboard();
+            });
+            
+            buttons.logout.addEventListener('click', () => {
+                sessionStorage.removeItem('currentCompany');
+                currentCompany = null;
+                showView('login');
+            });
+            
+            buttons.logoutResearcher.addEventListener('click', () => {
+                showView('login');
+            });
+
+            forms.company.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const companyName = inputs.companyName.value.trim();
+                const companyInterests = inputs.companyChallenges.value.trim();
+
+                if (companyName && companyInterests) {
+                    const db = getDB();
+                    let company = db.companies.find(c => c.name.toLowerCase() === companyName.toLowerCase());
+                    
+                    if (!company) {
+                        company = {
+                            id: db.companies.length + 1,
+                            name: companyName,
+                            interests: companyInterests
+                        };
+                        db.companies.push(company);
+                    } else {
+                        company.interests = companyInterests; // Update interests on login
+                    }
+
+                    // Also add the description as a formal challenge
+                    const newChallenge = {
+                        id: db.challenges.length + 1,
+                        companyName: companyName,
+                        description: companyInterests,
+                    }
+                    db.challenges.push(newChallenge);
+                    
+                    saveDB(db);
+
+                    currentCompany = company;
+                    sessionStorage.setItem('currentCompany', JSON.stringify(currentCompany));
+
+                    showView('companyDashboard');
+                    renderCompanyDashboard(currentCompany);
+                    
+                    forms.company.reset();
+                }
+            });
+
+            function setupTabListeners(containerClass, dashboardId) {
+                const tabContainer = document.querySelector(`#${dashboardId} .${containerClass}`);
+                tabContainer.addEventListener('click', (e) => {
+                    if (e.target.closest('.tab-link')) {
+                        e.preventDefault();
+                        const link = e.target.closest('.tab-link');
+                        const targetId = link.getAttribute('href').substring(1);
+
+                        // Update active link style
+                        tabContainer.querySelectorAll('.tab-link').forEach(l => {
+                            l.classList.remove('active', 'bg-indigo-100', 'font-semibold');
+                        });
+                        link.classList.add('active', 'bg-indigo-100', 'font-semibold');
+
+                        // Show target content
+                        document.querySelectorAll(`#${dashboardId} .tab-content`).forEach(content => {
+                            content.classList.add('hidden');
+                        });
+                        document.querySelector(`#${dashboardId} #${targetId}`).classList.remove('hidden');
+                    }
+                });
+            }
+
+            setupTabListeners('company-tabs', 'companyDashboard');
+            setupTabListeners('researcher-tabs', 'researcherDashboard');
+
+            // Handle "Tenho Interesse" click using event delegation
+            containers.techCards.addEventListener('click', (e) => {
+                if(e.target.classList.contains('interest-btn')) {
+                    const button = e.target;
+                    const techId = parseInt(button.dataset.techId);
+                    
+                    const db = getDB();
+                    const tech = db.technologies.find(t => t.id === techId);
+                    if (tech && !tech.interestedCompanyIds.includes(currentCompany.id)) {
+                        tech.interestedCompanyIds.push(currentCompany.id);
+                        saveDB(db);
+
+                        button.textContent = 'Interesse Enviado!';
+                        button.classList.remove('bg-indigo-500', 'hover:bg-indigo-600');
+                        button.classList.add('bg-green-500', 'text-white', 'cursor-not-allowed');
+                        button.disabled = true;
+                    }
+                }
+            });
+
+            buttons.addChallenge.addEventListener('click', () => {
+                alert('Funcionalidade simulada: Em uma versão completa, isso abriria um formulário para adicionar um novo desafio de inovação.');
+            });
+            
+            buttons.requestPatent.addEventListener('click', () => {
+                alert('Funcionalidade simulada: Em uma versão completa, isso iniciaria o fluxo de solicitação de patente junto à AUIN (Agência Unesp de Inovação).');
+            });
+
+            // --- App Initialization ---
+            initializeDB();
+            checkSession();
+        });
+    </script>
+</body>
+</html>
